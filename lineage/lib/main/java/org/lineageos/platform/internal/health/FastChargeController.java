@@ -12,6 +12,7 @@ import android.net.Uri;
 import android.os.Handler;
 import android.os.RemoteException;
 import android.os.ServiceManager;
+import android.os.SystemProperties;
 import android.util.Log;
 
 import com.android.internal.util.ArrayUtils;
@@ -34,6 +35,8 @@ public class FastChargeController extends LineageHealthFeature {
     private final int[] mChargingSpeedValues;
     private final ContentResolver mContentResolver;
     private final IFastCharge mFastCharge;
+
+    private static final String PROP_SLOW_CHARGE = "persist.sys.slow_charge";
 
     // Settings uris
     private final Uri MODE_URI = LineageSettings.System.getUriFor(
@@ -116,9 +119,21 @@ public class FastChargeController extends LineageHealthFeature {
     }
 
     private void handleSettingChange() {
+        final int mode;
         try {
-            mFastCharge.setFastChargeMode(getFastChargeMode());
+            mode = getFastChargeMode();
+            mFastCharge.setFastChargeMode(mode);
         } catch (Exception e) {
+            return;
+        }
+
+        // Mirror the mode for init, which applies it early in boot and in
+        // off-mode charging, before this service runs
+        try {
+            SystemProperties.set(PROP_SLOW_CHARGE,
+                    mode == FastChargeMode.NONE ? "1" : "0");
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Failed to set " + PROP_SLOW_CHARGE, e);
         }
     }
 
