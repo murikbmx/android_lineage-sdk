@@ -82,6 +82,11 @@ public class FastChargeController extends LineageHealthFeature {
     public int getFastChargeMode() {
         int[] supportedFastChargeModes = getSupportedFastChargeModes();
         int defaultMode = supportedFastChargeModes[supportedFastChargeModes.length - 1];
+        int configDefaultMode = mContext.getResources().getInteger(
+                R.integer.config_fastChargeDefaultMode);
+        if (ArrayUtils.contains(supportedFastChargeModes, configDefaultMode)) {
+            defaultMode = configDefaultMode;
+        }
 
         int mode = LineageSettings.System.getInt(mContentResolver,
                 LineageSettings.System.FAST_CHARGE_MODE,

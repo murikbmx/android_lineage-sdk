@@ -344,6 +344,10 @@
     <!-- Whether the device supports wireless charging or not -->
     <bool name="config_deviceSupportsWirelessCharging">false</bool>
 
+    <!-- Default charging speed (vendor.lineage.health FastChargeMode value).
+         0 or an unsupported mode - the fastest supported mode -->
+    <integer name="config_fastChargeDefaultMode">0</integer>
+
     <!-- Whether to cleanup fingerprints upon connection to the daemon and when
          user switches -->
     <bool name="config_cleanupUnusedFingerprints">true</bool>

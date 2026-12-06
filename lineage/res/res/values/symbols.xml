@@ -167,6 +167,7 @@
 
     <!-- Whether the device supports wireless charging or not -->
     <java-symbol type="bool" name="config_deviceSupportsWirelessCharging" />
+    <java-symbol type="integer" name="config_fastChargeDefaultMode" />
 
     <!-- Whether to cleanup fingerprints upon connection to the daemon and when
          user switches -->
