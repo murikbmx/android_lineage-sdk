@@ -1274,6 +1274,17 @@ public final class LineageSettings {
                 sHardwareKeyActionvalidator;
 
         /**
+         * Action to perform when the Quick Tap gesture (double tap on the back of the device)
+         * is detected. (Default is 0)
+         * (See KEY_HOME_LONG_PRESS_ACTION for valid values)
+         */
+        public static final String KEY_QUICK_TAP_ACTION = "key_quick_tap_action";
+
+        /** @hide */
+        public static final Validator KEY_QUICK_TAP_ACTION_VALIDATOR =
+                sHardwareKeyActionvalidator;
+
+        /**
          * Whether to wake the screen with the home key, the value is boolean.
          * 0 = 0ff, 1 = on
          */
@@ -2197,6 +2208,7 @@ public final class LineageSettings {
             VALIDATORS.put(KEY_APP_SWITCH_LONG_PRESS_ACTION,
                     KEY_APP_SWITCH_LONG_PRESS_ACTION_VALIDATOR);
             VALIDATORS.put(KEY_EDGE_LONG_SWIPE_ACTION, KEY_EDGE_LONG_SWIPE_ACTION_VALIDATOR);
+            VALIDATORS.put(KEY_QUICK_TAP_ACTION, KEY_QUICK_TAP_ACTION_VALIDATOR);
             VALIDATORS.put(HOME_WAKE_SCREEN, HOME_WAKE_SCREEN_VALIDATOR);
             VALIDATORS.put(ASSIST_WAKE_SCREEN, ASSIST_WAKE_SCREEN_VALIDATOR);
             VALIDATORS.put(APP_SWITCH_WAKE_SCREEN, APP_SWITCH_WAKE_SCREEN_VALIDATOR);

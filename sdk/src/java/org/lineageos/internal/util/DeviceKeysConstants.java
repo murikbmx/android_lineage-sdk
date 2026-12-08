@@ -44,6 +44,32 @@ public class DeviceKeysConstants {
         }
     }
 
+    /** Action of the Quick Tap gesture when KEY_QUICK_TAP_ACTION is unset. */
+    public static final Action QUICK_TAP_DEFAULT_ACTION = Action.NOTHING;
+
+    /**
+     * Whether the Quick Tap gesture can perform {@code action} while the screen is off.
+     */
+    public static boolean canQuickTapRunWithScreenOff(Action action) {
+        switch (action) {
+            case PLAY_PAUSE_MUSIC:
+            case CYCLE_RINGER_MODE:
+            case SLEEP:
+            case LAUNCH_CAMERA:
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    /**
+     * Whether the Quick Tap gesture wakes the screen before performing {@code action}
+     * while the screen is off.
+     */
+    public static boolean doesQuickTapWakeForAction(Action action) {
+        return action == Action.LAUNCH_CAMERA;
+    }
+
     // Masks for checking presence of hardware keys.
     // Must match values in:
     //   lineage/res/res/values/config.xml
